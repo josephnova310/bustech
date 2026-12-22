@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Tech Engineering | AIS 052 Bus Body Homologation, Design &amp; CMVR Consultancy India</title>
+  <meta name="description" content="Bus Tech Engineering (Nedumbassery, Ernakulam, Kerala) — Pan-India 3D CAD/CAE rollover FEA and CMVR homologation consultancy for Buses (AIS 052), School Buses (AIS 063), Sleeper Buses (AIS 119), Ambulances (AIS 125), and Caravans (AIS 124) across ICAT, ARAI, CIRT, GARC, VRDE &amp; NATRAX.">
+  <meta name="keywords" content="AIS 052 bus body homologation India, ICAT ARAI sleeper bus approval, AIS 125 ambulance certification, AIS 063 school bus design, AIS 119 sleeper coach, AIS 124 caravan homologation, AIS 135 FDSS, AIS 140 VLTD, Bus Tech Engineering Nedumbassery">
+  <link rel="canonical" href="https://bustechengineering.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bus Tech Engineering | Pan-India Bus, Ambulance &amp; Caravan Homologation">
+  <meta property="og:description" content="End-to-end 3D CAD superstructure design, AIS 052 Rollover FEA simulation, and 24-test ICAT/ARAI CMVR Type Approval consultancy across India.">
+  <meta property="og:image" content="bustech-logo-transparent.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Bus Tech Engineering",
+    "url": "https://bustechengineering.in/",
+    "telephone": "+91-9846264646",
+    "email": "Sreekanthpadmarajan@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No.294/16, 'Nandanam', Kongothra Lane, Parakkadavu, Nedumbassery",
+      "addressLocality": "Ernakulam",
+      "addressRegion": "Kerala",
+      "postalCode": "683585",
+      "addressCountry": "IN"
+    },
+    "areaServed": "IN"
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bt: {
+              bg: '#09090B',
+              panel: '#141417',
+              surface: '#1C1C20',
+              border: '#27272A',
+              light: '#FFFFFF',
+              gray: '#F4F4F5',
+              line: '#D4D4D8',
+              cobalt: '#2563EB',
+              cobaltDark: '#1D4ED8',
+              pass: '#10B981',
+              passDark: '#059669',
+              fail: '#EF4444',
+              failDark: '#DC2626'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-bt-gray text-zinc-900 font-sans antialiased flex flex-col min-h-screen selection:bg-bt-cobalt selection:text-white overflow-x-hidden">
+
+  <!-- ==================== DEDICATED PRINT-ONLY EXECUTIVE A4 PDF SCOPE SHEET ==================== -->
+  <section id="print-scope-sheet" aria-hidden="true">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #09090B; padding-bottom:12px; margin-bottom:14px;">
+      <div>
+        <img src="bustech-logo-transparent.png" alt="Bus Tech Engineering" style="height:40px; width:auto; margin-bottom:4px;" onerror="this.style.display='none'">
+        <div style="font-size:17px; font-weight:800; color:#09090B;">BUS TECH ENGINEERING</div>
+        <div style="font-size:10.5px; color:#52525B;">Automotive Design &amp; Pan-India CMVR Homologation Consultancy</div>
+      </div>
+      <div style="text-align:right; font-size:10px; color:#3F3F46; line-height:1.5;">
+        <div><strong>Office:</strong> No.294/16, 'Nandanam', Kongothra Lane,</div>
+        <div>Parakkadavu, Nedumbassery, Ernakulam, Kerala - 683 585</div>
+        <div><strong>Phone / WhatsApp:</strong> +91 9846 26 4646</div>
+        <div><strong>Email:</strong> Sreekanthpadmarajan@gmail.com</div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; background:#F4F4F5; border:1px solid #D4D4D8; padding:8px 12px; margin-bottom:14px; font-size:11px;">
+      <div>
+        <strong style="color:#09090B; font-size:13px;">AIS 052 / ICAT Homologation Test Scope Checklist</strong>
+        <div id="print-scope-subtitle" style="color:#52525B; margin-top:2px;">All 24 Mandatory Regulatory Tests</div>
+      </div>
+      <div style="text-align:right; color:#3F3F46;">
+        <div><strong>Date:</strong> <span id="print-date"></span></div>
+        <div><strong>Vehicle Category:</strong> <span id="print-vehicle-category">Bus (AIS 052)</span></div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:42px; text-align:center;">Sr.</th><th>Test / Item Description</th><th style="width:95px;">Standard</th><th style="width:155px;">Category</th></tr>
+      </thead>
+      <tbody id="print-table-body"></tbody>
+    </table>
+    <div style="margin-top:16px; padding-top:10px; border-top:1px solid #D4D4D8; font-size:9.5px; color:#52525B; display:flex; justify-content:space-between;">
+      <span>bustechengineering.in — ICAT • ARAI • CIRT • GARC • VRDE • NATRAX</span>
+      <span>Contact: +91 9846 26 4646</span>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE PORTAL (HIDDEN ON PRINT) ==================== -->
+  <div class="no-print flex flex-col min-h-screen">
+
+    <!-- TOP TELEMETRY BAR (#09090B) -->
+    <div class="bg-bt-bg text-zinc-300 text-[11px] font-mono border-b border-bt-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center flex-wrap gap-x-4 gap-y-1">
+          <span class="inline-flex items-center text-zinc-200 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-bt-pass mr-2 animate-pulse"></span>
+            SYS: AIS 052 // CMVR // VAHAN COMPLIANT
+          </span>
+          <span class="hidden md:inline text-zinc-700">|</span>
+          <span class="hidden md:inline text-zinc-400">
+            AGENCIES: <strong class="text-zinc-200">ICAT &bull; ARAI &bull; CIRT &bull; GARC &bull; VRDE &bull; NATRAX</strong>
+          </span>
+        </div>
+        <div class="flex items-center flex-wrap gap-x-3.5 gap-y-1">
+          <a href="tel:+919846264646" class="hover:text-white transition inline-flex items-center text-zinc-300"><i class="fa-solid fa-phone text-zinc-500 mr-1.5"></i>+91 9846 26 4646</a>
+          <span class="text-zinc-700">|</span>
+          <button type="button" onclick="openWhatsAppScope()" class="text-bt-pass hover:text-emerald-300 font-semibold transition inline-flex items-center"><i class="fa-brands fa-whatsapp mr-1 text-xs"></i>WHATSAPP</button>
+          <span class="hidden sm:inline text-zinc-700">|</span>
+          <a href="mailto:Sreekanthpadmarajan@gmail.com" class="hidden sm:inline-flex items-center hover:text-white transition text-zinc-300"><i class="fa-solid fa-envelope text-zinc-500 mr-1.5"></i>Sreekanthpadmarajan@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STICKY CARBON HEADER (#141417) -->
+    <header class="bg-bt-panel/95 backdrop-blur-md sticky top-0 z-40 border-b border-bt-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 sm:h-[70px]">
+          <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center space-x-3 group focus:outline-none shrink-0" aria-label="Bus Tech Engineering Home">
+            <img src="bustech-logo-transparent.png" onerror="this.onerror=null; this.src='bustech-logo.jpeg'; this.className='h-9 sm:h-10 w-auto rounded bg-white px-2 py-0.5 object-contain';" alt="Bus Tech Engineering Logo" class="h-8 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] drop-shadow-[0_2px_10px_rgba(37,99,235,0.22)]">
+            <span class="hidden xl:block h-6 w-px bg-bt-border"></span>
+            <span class="hidden xl:block text-[10px] font-mono tracking-widest text-zinc-400 uppercase leading-tight">BUS TECH ENGINEERING<br><span class="text-zinc-200 font-semibold">NEDUMBASSERY &bull; PAN-INDIA</span></span>
+          </a>
+
+          <nav class="hidden lg:flex items-center space-x-1 font-mono text-xs" aria-label="Primary Engineering Navigation">
+            <a href="#home" id="nav-btn-home" onclick="navigateTo('home'); return false;" class="nav-item px-3 py-2 rounded-md border-b-2 transition text-white bg-bt-surface border-bt-cobalt"><span class="text-bt-cobalt mr-1 font-bold">01.</span>OVERVIEW</a>
+            <a href="#services" id="nav-btn-services" onclick="navigateTo('services'); return false;" class="nav-item px-3 py-2 rounded-md border-b-2 border-transparent transition text-zinc-400 hover:text-white hover:bg-bt-surface/70"><span class="text-zinc-600 mr-1">02.</span>PROCESS</a>
+            <a href="#standards" id="nav-btn-standards" onclick="navigateTo('standards'); return false;" class="nav-item px-3 py-2 rounded-md border-b-2 border-transparent transition text-zinc-400 hover:text-white hover:bg-bt-surface/70"><span class="text-zinc-600 mr-1">03.</span>24 TESTS</a>
+            <a href="#customers" id="nav-btn-customers" onclick="navigateTo('customers'); return false;" class="nav-item px-3 py-2 rounded-md border-b-2 border-transparent transition text-zinc-400 hover:text-white hover:bg-bt-surface/70"><span class="text-zinc-600 mr-1">04.</span>VERTICALS</a>
+            <a href="#estimator" id="nav-btn-estimator" onclick="navigateTo('estimator'); return false;" class="nav-item px-3 py-2 rounded-md border-b-2 border-transparent transition text-zinc-400 hover:text-white hover:bg-bt-surface/70"><span class="text-zinc-600 mr-1">05.</span>CALC &amp; TAC</a>
+            <a href="#contact" id="nav-btn-contact" onclick="navigateTo('contact'); return false;" class="nav-item px-3 py-2 rounded-md border-b-2 border-transparent transition text-zinc-400 hover:text-white hover:bg-bt-surface/70"><span class="text-zinc-600 mr-1">06.</span>DISPATCH</a>
+          </nav>
+
+          <div class="hidden lg:flex items-center space-x-2">
+            <a href="#contact" onclick="navigateTo('contact'); return false;" class="bg-bt-cobalt hover:bg-bt-cobaltDark text-white px-4 py-2 rounded-md font-mono text-xs font-bold tracking-wide transition inline-flex items-center">
+              <span>START TAC</span><i class="fa-solid fa-arrow-right ml-2 text-[10px]"></i>
+            </a>
+          </div>
+
+          <div class="lg:hidden flex items-center space-x-2">
+            <a href="#standards" onclick="navigateTo('standards'); return false;" class="bg-bt-surface text-zinc-100 border border-bt-border px-2.5 py-2 rounded-md font-mono text-[11px] font-bold">24 TESTS</a>
+            <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation" class="p-2.5 rounded-md bg-bt-surface border border-bt-border text-zinc-200 hover:text-white"><i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden lg:hidden bg-bt-bg border-t border-bt-border px-4 py-4 space-y-1.5 font-mono text-xs">
+        <a href="#home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="block px-3.5 py-3 rounded-md text-zinc-200 hover:bg-bt-surface">01. OVERVIEW &amp; CAD BLUEPRINT</a>
+        <a href="#services" onclick="navigateTo('services'); closeMobileMenu(); return false;" class="block px-3.5 py-3 rounded-md text-zinc-200 hover:bg-bt-surface">02. DELIVERABLES &amp; 6-STAGE PROCESS</a>
+        <a href="#standards" onclick="navigateTo('standards'); closeMobileMenu(); return false;" class="block px-3.5 py-3 rounded-md text-zinc-200 hover:bg-bt-surface">03. 24-TEST AIS 052 / ICAT MATRIX</a>
+        <a href="#customers" onclick="navigateTo('customers'); closeMobileMenu(); return false;" class="block px-3.5 py-3 rounded-md text-zinc-200 hover:bg-bt-surface">04. 5 VEHICLE VERTICALS</a>
+        <a href="#estimator" onclick="navigateTo('estimator'); closeMobileMenu(); return false;" class="block px-3.5 py-3 rounded-md text-zinc-200 hover:bg-bt-surface">05. RULE 93, CG &amp; TAC ESTIMATOR</a>
+        <a href="#contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="block px-3.5 py-3 rounded-md text-zinc-200 hover:bg-bt-surface">06. DISPATCH &amp; NEDUMBASSERY HQ</a>
+        <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" onclick="openWhatsAppScope(); closeMobileMenu();" class="bg-bt-pass hover:bg-bt-passDark text-white py-3 rounded-md font-bold text-center"><i class="fa-brands fa-whatsapp mr-2"></i>WHATSAPP DESK</button>
+          <a href="#contact" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="bg-bt-cobalt hover:bg-bt-cobaltDark text-white py-3 rounded-md font-bold text-center">REQUEST TAC</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+
+      <!-- VIEW 01: OVERVIEW & INTERACTIVE 2D/3D CAD CONSOLE -->
+      <section id="page-home" class="page-section block">
+        <div class="cad-grid-bg text-white border-b border-bt-border">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <div class="lg:col-span-5 space-y-6">
+                <div class="inline-flex items-center px-3 py-1 rounded bg-bt-panel border border-bt-border font-mono text-[11px] text-zinc-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-bt-pass mr-2"></span>
+                  AIS 052 &bull; AIS 063 &bull; AIS 119 &bull; AIS 125 &bull; AIS 124
+                </div>
+                <div>
+                  <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-black tracking-tight leading-[1.09] text-white">
+                    Design &amp; Type Approval for <span class="text-zinc-400">Buses, Ambulances &amp; Caravans</span>
+                  </h1>
+                  <p class="text-zinc-400 text-sm sm:text-[15px] leading-relaxed mt-4">
+                    End-to-end 3D CAD superstructure design, AIS 052 Rollover FEA simulation, CMVR dossiers, and witnessing across <strong class="text-zinc-200">ICAT, ARAI, CIRT, GARC, VRDE &amp; NATRAX</strong>. Based in Nedumbassery, Kerala (~10 mins from COK Airport).
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <a href="#contact" onclick="navigateTo('contact'); return false;" class="bg-bt-cobalt hover:bg-bt-cobaltDark text-white px-5 py-3 rounded-md font-mono text-xs font-bold tracking-wide transition inline-flex items-center">
+                    <span>REQUEST TAC</span><i class="fa-solid fa-arrow-right ml-2 text-[10px]"></i>
+                  </a>
+                  <a href="#standards" onclick="navigateTo('standards'); return false;" class="bg-bt-panel hover:bg-bt-surface text-zinc-100 border border-bt-border px-5 py-3 rounded-md font-mono text-xs font-bold tracking-wide transition inline-flex items-center">
+                    <i class="fa-solid fa-list-check mr-2 text-zinc-400"></i><span>24-TEST MATRIX</span>
+                  </a>
+                  <button type="button" onclick="openWhatsAppScope()" class="bg-bt-pass hover:bg-bt-passDark text-white px-4 py-3 rounded-md font-mono text-xs font-bold tracking-wide transition inline-flex items-center">
+                    <i class="fa-brands fa-whatsapp mr-2 text-sm"></i><span>WHATSAPP</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-3 gap-3 pt-4 border-t border-bt-border font-mono">
+                  <div><div class="text-xl sm:text-2xl font-bold text-white tabular-nums">5</div><div class="text-[10px] text-zinc-500 uppercase mt-0.5">Vehicle Verticals</div></div>
+                  <div class="border-l border-bt-border pl-3"><div class="text-xl sm:text-2xl font-bold text-white tabular-nums">24</div><div class="text-[10px] text-zinc-500 uppercase mt-0.5">AIS 052 / ICAT Tests</div></div>
+                  <div class="border-l border-bt-border pl-3"><div class="text-xl sm:text-2xl font-bold text-white tabular-nums">6 Labs</div><div class="text-[10px] text-zinc-500 uppercase mt-0.5">Rule 126 Agencies</div></div>
+                </div>
+              </div>
+
+              <!-- 2D/3D Interactive CAD Inspector -->
+              <div class="lg:col-span-7 bg-bt-panel border border-bt-border rounded-lg overflow-hidden shadow-2xl">
+                <div class="px-4 py-2.5 bg-bt-bg border-b border-bt-border flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                  <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-zinc-700"></span><span class="w-2 h-2 rounded-full bg-zinc-700"></span><span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                    <span class="text-zinc-400 ml-1">CAD INSPECTOR // <span id="cadDrawingCode" class="text-white font-bold">DWG: BTE-BUS-052</span></span>
+                  </div>
+                  <div class="flex items-center space-x-1 bg-bt-panel p-0.5 rounded border border-bt-border">
+                    <button type="button" id="mode-btn-2d" onclick="switchCadViewMode('2d')" class="px-2.5 py-1 rounded font-bold transition bg-white text-zinc-900">2D CAD</button>
+                    <button type="button" id="mode-btn-3d" onclick="switchCadViewMode('3d')" class="px-2.5 py-1 rounded font-bold transition text-zinc-400 hover:text-white">3D ORBIT</button>
+                  </div>
+                </div>
+
+                <div class="px-3 pt-2.5 bg-bt-panel border-b border-bt-border flex items-center space-x-1 overflow-x-auto font-mono text-[11px]">
+                  <button type="button" onclick="selectCadVehicle('bus')" id="cad-tab-bus" class="cad-veh-tab px-3 py-2 rounded-t border-t border-x whitespace-nowrap font-bold transition bg-bt-bg text-white border-bt-border">BUS</button>
+                  <button type="button" onclick="selectCadVehicle('school')" id="cad-tab-school" class="cad-veh-tab px-3 py-2 rounded-t border-t border-x whitespace-nowrap font-bold transition bg-transparent text-zinc-500 border-transparent hover:text-zinc-200">SCHOOL</button>
+                  <button type="button" onclick="selectCadVehicle('sleeper')" id="cad-tab-sleeper" class="cad-veh-tab px-3 py-2 rounded-t border-t border-x whitespace-nowrap font-bold transition bg-transparent text-zinc-500 border-transparent hover:text-zinc-200">SLEEPER</button>
+                  <button type="button" onclick="selectCadVehicle('ambulance')" id="cad-tab-ambulance" class="cad-veh-tab px-3 py-2 rounded-t border-t border-x whitespace-nowrap font-bold transition bg-transparent text-zinc-500 border-transparent hover:text-zinc-200">AMBULANCE</button>
+                  <button type="button" onclick="selectCadVehicle('caravan')" id="cad-tab-caravan" class="cad-veh-tab px-3 py-2 rounded-t border-t border-x whitespace-nowrap font-bold transition bg-transparent text-zinc-500 border-transparent hover:text-zinc-200">CARAVAN</button>
+                </div>
+
+                <div id="cad2dWrapper" class="p-3 sm:p-4 bg-bt-bg relative">
+                  <svg id="cadBlueprintSvg" viewBox="0 0 680 268" class="w-full h-auto select-none" role="img" aria-label="Interactive Vehicle CAD Blueprint">
+                    <defs><pattern id="techGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1E1E22" stroke-width="0.7"/></pattern></defs>
+                    <rect width="680" height="268" fill="url(#techGrid)"/>
+                    <rect x="20" y="8" width="640" height="20" rx="2" fill="#141417" stroke="#27272A" stroke-width="1"/>
+                    <text id="cadEnvelopeText" x="340" y="21.5" text-anchor="middle" fill="#A1A1AA" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="0.4"></text>
+                    <line x1="25" y1="226" x2="655" y2="226" stroke="#3F3F46" stroke-width="1.2" stroke-dasharray="6 4"/>
+                    <rect x="498" y="246" width="162" height="16" fill="#141417" stroke="#27272A" stroke-width="0.8"/>
+                    <text x="579" y="257" text-anchor="middle" fill="#71717A" font-size="7.2" font-family="JetBrains Mono, monospace">BUSTECH // UNIT: MM // NTS</text>
+                    <text x="24" y="257" text-anchor="start" fill="#52525B" font-size="7.5" font-family="JetBrains Mono, monospace">CLICK NUMBERED HOTSPOT TO INSPECT</text>
+                    <g id="cadVehicleWireframe"></g>
+                    <g id="cadHotspotLayer"></g>
+                  </svg>
+                </div>
+
+                <div id="cad3dWrapper" class="hidden bg-bt-bg relative">
+                  <div id="bus3dContainer" class="w-full h-[270px] sm:h-[315px] relative cursor-grab active:cursor-grabbing touch-none overflow-hidden">
+                    <canvas id="bus3dCanvas" class="block w-full h-full"></canvas>
+                    <div class="absolute top-2.5 left-3 font-mono text-[10px] text-zinc-400 bg-bt-panel/90 border border-bt-border px-2.5 py-1 rounded pointer-events-none">DRAG TO ORBIT &bull; SCROLL TO ZOOM</div>
+                    <div class="absolute bottom-2.5 left-3 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                      <button type="button" onclick="BT3D.setPreset('iso')" class="px-2 py-1 rounded bg-bt-panel/90 hover:bg-bt-surface text-zinc-200 border border-bt-border">ISO</button>
+                      <button type="button" onclick="BT3D.setPreset('side')" class="px-2 py-1 rounded bg-bt-panel/90 hover:bg-bt-surface text-zinc-200 border border-bt-border">SIDE</button>
+                      <button type="button" onclick="BT3D.setPreset('front')" class="px-2 py-1 rounded bg-bt-panel/90 hover:bg-bt-surface text-zinc-200 border border-bt-border">FRONT</button>
+                      <button type="button" onclick="BT3D.setPreset('top')" class="px-2 py-1 rounded bg-bt-panel/90 hover:bg-bt-surface text-zinc-200 border border-bt-border">TOP</button>
+                      <button type="button" onclick="BT3D.resetView()" class="px-2 py-1 rounded bg-bt-panel/90 hover:bg-bt-surface text-zinc-400 border border-bt-border" title="Reset Camera"><i class="fa-solid fa-rotate-left"></i></button>
+                    </div>
+                    <div class="absolute bottom-2.5 right-3 flex gap-1.5 font-mono text-[10px]">
+                      <button type="button" id="btn3dWireframe" onclick="BT3D.toggleWireframe()" class="px-2.5 py-1 rounded bg-bt-panel/90 hover:bg-bt-surface text-zinc-300 border border-bt-border transition">WIREFRAME</button>
+                      <button type="button" id="btn3dAutoRotate" onclick="BT3D.toggleAutoRotate()" class="px-2.5 py-1 rounded bg-white text-zinc-900 border border-white font-bold transition">AUTO-ROTATE</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-4 bg-bt-panel border-t border-bt-border">
+                  <div class="flex flex-wrap gap-1.5 mb-3" id="cadHotspotPills"></div>
+                  <div class="bg-bt-bg border border-bt-border rounded-md p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center flex-wrap gap-2 font-mono"><span id="bpCode" class="text-xs font-bold text-white"></span><span id="bpBadge" class="text-[10px] px-2 py-0.5 rounded bg-bt-surface text-zinc-300 border border-bt-border"></span></div>
+                      <div id="bpTitle" class="font-sans text-sm font-bold text-white mt-1"></div>
+                      <p id="bpDesc" class="font-sans text-xs text-zinc-400 leading-relaxed mt-1"></p>
+                    </div>
+                    <div class="sm:text-right shrink-0 border-t sm:border-t-0 sm:border-l border-bt-border pt-2.5 sm:pt-0 sm:pl-4 font-mono">
+                      <div class="text-[10px] text-zinc-500 uppercase">PASS CRITERION</div>
+                      <div id="bpLimit" class="text-xs text-bt-pass font-bold mt-0.5"></div>
+                      <div class="text-[10px] text-zinc-500 mt-1.5 uppercase">ACCREDITED LABS</div>
+                      <span id="bpAgency" class="text-[11px] text-zinc-300"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Deliverables Strip (#FFFFFF) -->
+        <div class="bg-bt-light border-b border-bt-line py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <div class="font-mono text-[11px] font-bold text-zinc-500 uppercase tracking-widest">ENGINEERING DELIVERABLES</div>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 mt-1">What We Deliver Before &amp; During Homologation</h2>
+              </div>
+              <button type="button" onclick="navigateTo('services')" class="font-mono text-xs font-bold text-zinc-900 border border-bt-line bg-bt-gray hover:bg-zinc-200 px-4 py-2 rounded-md transition">6-STAGE CMVR PROCESS <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i></button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-bt-gray border border-bt-line rounded-md p-5"><div class="font-mono text-xs font-bold text-zinc-500">01</div><h3 class="text-base font-bold text-zinc-900 mt-1.5">3D CAD Layout &amp; GA Drawings</h3><p class="text-xs text-zinc-600 leading-relaxed mt-2">Complete seating/berth/stretcher layouts, dimensional drawings, and OEM chassis integration.</p></div>
+              <div class="bg-bt-gray border border-bt-line rounded-md p-5"><div class="font-mono text-xs font-bold text-zinc-500">02</div><h3 class="text-base font-bold text-zinc-900 mt-1.5">AIS 052 Rollover FEA (CAE)</h3><p class="text-xs text-zinc-600 leading-relaxed mt-2">Pre-test finite element structural validation guaranteeing residual survival space compliance.</p></div>
+              <div class="bg-bt-gray border border-bt-line rounded-md p-5"><div class="font-mono text-xs font-bold text-zinc-500">03</div><h3 class="text-base font-bold text-zinc-900 mt-1.5">CMVR Specification Dossier</h3><p class="text-xs text-zinc-600 leading-relaxed mt-2">VEL documentation, Form 22B support, material flammability &amp; component TAC packs.</p></div>
+              <div class="bg-bt-gray border border-bt-line rounded-md p-5"><div class="font-mono text-xs font-bold text-zinc-500">04</div><h3 class="text-base font-bold text-zinc-900 mt-1.5">Pan-India Agency Liaison</h3><p class="text-xs text-zinc-600 leading-relaxed mt-2">Slot booking, test witnessing, and clearances at ICAT, ARAI, CIRT, GARC, VRDE &amp; NATRAX.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Vehicle Verticals Quick Access (#F4F4F5) -->
+        <div class="bg-bt-gray py-12">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-7"><div class="font-mono text-[11px] font-bold text-zinc-500 uppercase tracking-widest">5 SPECIALIZED VERTICALS</div><h2 class="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 mt-1">Design &amp; Homologation Across Vehicle Categories</h2></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              <button type="button" onclick="openVertical('bus')" class="text-left bg-bt-light border border-bt-line hover:border-zinc-900 rounded-md p-5 transition"><div class="font-mono text-[10px] text-zinc-500 uppercase">01 // AIS 052 REV. 1</div><div class="text-base font-bold text-zinc-900 mt-1">Bus &amp; Coaches</div><p class="text-xs text-zinc-600 mt-1.5">City, intercity, stage carriage &amp; luxury M2/M3 builds.</p></button>
+              <button type="button" onclick="openVertical('school')" class="text-left bg-bt-light border border-bt-line hover:border-zinc-900 rounded-md p-5 transition"><div class="font-mono text-[10px] text-zinc-500 uppercase">02 // AIS 063</div><div class="text-base font-bold text-zinc-900 mt-1">School Bus</div><p class="text-xs text-zinc-600 mt-1.5">Child-safe seats, AIS 135 FDSS &amp; AIS 140 VLTD/SOS.</p></button>
+              <button type="button" onclick="openVertical('sleeper')" class="text-left bg-bt-light border border-bt-line hover:border-zinc-900 rounded-md p-5 transition"><div class="font-mono text-[10px] text-zinc-500 uppercase">03 // AIS 119</div><div class="text-base font-bold text-zinc-900 mt-1">Sleeper Bus</div><p class="text-xs text-zinc-600 mt-1.5">Upper/lower berths, FR interiors &amp; tilt stability.</p></button>
+              <button type="button" onclick="openVertical('ambulance')" class="text-left bg-bt-light border border-bt-line hover:border-zinc-900 rounded-md p-5 transition"><div class="font-mono text-[10px] text-zinc-500 uppercase">04 // AIS 125 PART 1</div><div class="text-base font-bold text-zinc-900 mt-1">Ambulance</div><p class="text-xs text-zinc-600 mt-1.5">Type A / B / C / D — BLS, ALS &amp; patient transport.</p></button>
+              <button type="button" onclick="openVertical('caravan')" class="text-left bg-bt-light border border-bt-line hover:border-zinc-900 rounded-md p-5 transition"><div class="font-mono text-[10px] text-zinc-500 uppercase">05 // AIS 124 / SPV</div><div class="text-base font-bold text-zinc-900 mt-1">Caravan / SPV</div><p class="text-xs text-zinc-600 mt-1.5">Motorhomes, vanity vans &amp; touring caravans.</p></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 02: 6-STAGE CMVR PROCESS & 6 RULE 126 AGENCIES -->
+      <section id="page-services" class="page-section hidden">
+        <div class="bg-bt-bg text-white py-10 border-b border-bt-border">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="font-mono text-[11px] text-zinc-400 font-bold uppercase tracking-widest">SECTION 02 // END-TO-END CMVR WORKFLOW</div>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">6-Stage Indian CMVR Certification Process</h2>
+            <p class="text-zinc-400 text-sm max-w-3xl mt-2">Click any stage below to review milestones and deliverables from initial 3D CAD concept to VAHAN/RTO registration.</p>
+          </div>
+        </div>
+        <div class="py-12 bg-bt-gray">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div id="stage-stepper" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+            <div id="stage-detail" class="rounded-md bg-bt-light border border-bt-line p-6 sm:p-8"></div>
+
+            <!-- 6 MoRTH Rule 126 Approved Agencies -->
+            <div class="rounded-md bg-bt-panel text-white p-6 sm:p-7 border border-bt-border">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div><span class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 font-bold">MORTH RULE 126 APPROVED AGENCIES</span><h3 class="text-lg font-bold text-white mt-0.5">Pan-India Testing Agency Liaison &amp; Witnessing</h3></div>
+                <span class="text-[11px] font-mono text-zinc-300 bg-bt-surface px-3 py-1.5 rounded border border-bt-border">All-India Support</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono">
+                <div class="rounded bg-bt-bg border border-bt-border p-3 text-center"><div class="font-bold text-white text-base">ICAT</div><div class="text-[11px] text-zinc-400 mt-0.5">Manesar, HR</div></div>
+                <div class="rounded bg-bt-bg border border-bt-border p-3 text-center"><div class="font-bold text-white text-base">ARAI</div><div class="text-[11px] text-zinc-400 mt-0.5">Pune, MH</div></div>
+                <div class="rounded bg-bt-bg border border-bt-border p-3 text-center"><div class="font-bold text-white text-base">CIRT</div><div class="text-[11px] text-zinc-400 mt-0.5">Pune, MH</div></div>
+                <div class="rounded bg-bt-bg border border-bt-border p-3 text-center"><div class="font-bold text-white text-base">GARC</div><div class="text-[11px] text-zinc-400 mt-0.5">Chennai, TN</div></div>
+                <div class="rounded bg-bt-bg border border-bt-border p-3 text-center"><div class="font-bold text-white text-base">VRDE</div><div class="text-[11px] text-zinc-400 mt-0.5">Ahmednagar, MH</div></div>
+                <div class="rounded bg-bt-bg border border-bt-border p-3 text-center"><div class="font-bold text-white text-base">NATRAX</div><div class="text-[11px] text-zinc-400 mt-0.5">Indore, MP</div></div>
+              </div>
+            </div>
+
+            <!-- Mandatory Safety Mandates -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-bt-light border border-bt-line rounded-md p-5"><div class="font-mono text-xs font-bold text-zinc-900">AIS 135 (FDSS)</div><div class="text-sm font-bold text-zinc-800 mt-1">Fire Detection &amp; Suppression</div><p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">Engine bay &amp; cabin fire detection/suppression integration for sleeper &amp; school buses.</p></div>
+              <div class="bg-bt-light border border-bt-line rounded-md p-5"><div class="font-mono text-xs font-bold text-zinc-900">AIS 140 (VLTD)</div><div class="text-sm font-bold text-zinc-800 mt-1">Tracking &amp; Panic Buttons</div><p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">GPS/NavIC tracking device layout and emergency panic wiring for public &amp; school transport.</p></div>
+              <div class="bg-bt-light border border-bt-line rounded-md p-5"><div class="font-mono text-xs font-bold text-zinc-900">AIS 052 (Rev. 1)</div><div class="text-sm font-bold text-zinc-800 mt-1">Updated Bus Body Code</div><p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">Full alignment with revised structural, emergency exit, glazing, and fire-retardancy clauses.</p></div>
+              <div class="bg-bt-light border border-bt-line rounded-md p-5"><div class="font-mono text-xs font-bold text-zinc-900">AIS 153</div><div class="text-sm font-bold text-zinc-800 mt-1">Accreditation &amp; CoP</div><p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">Body builder facility accreditation audits, quality system setup, and CoP readiness.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 03: COMPLETE 24-TEST AIS 052 / ICAT MATRIX + SCOPE BUILDER -->
+      <section id="page-standards" class="page-section hidden">
+        <div class="bg-bt-bg text-white py-10 border-b border-bt-border">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] text-zinc-400 font-bold uppercase tracking-widest">SECTION 03 // COMPLETE REGULATORY TEST DIRECTORY</div>
+              <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">24-Test AIS 052 &amp; ICAT Homologation Matrix</h2>
+              <p class="text-zinc-400 text-sm max-w-3xl mt-2">Check tests to build your custom quotation scope, inspect specs, export an A4 PDF checklist, or send directly via WhatsApp.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <button type="button" onclick="selectAllTests()" class="px-4 py-2 rounded bg-bt-panel hover:bg-bt-surface text-white border border-bt-border font-bold transition">SELECT ALL 24</button>
+              <button type="button" onclick="clearAllTests()" class="px-4 py-2 rounded bg-bt-bg hover:bg-bt-surface text-zinc-300 border border-bt-border font-bold transition">CLEAR</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="py-10 bg-bt-gray">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+            <!-- Search & Category Pills -->
+            <div class="bg-bt-light border border-bt-line rounded-md p-4 space-y-4">
+              <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <div class="relative flex-1 max-w-xl">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+                  <input id="test-search-input" type="text" placeholder="Search by test name, Sr. No. (1–24), or standard (AIS 023, AIS 068, CSC)..." class="w-full pl-9 pr-3 py-2.5 rounded bg-bt-gray border border-bt-line text-sm text-zinc-900 focus:outline-none focus:bg-bt-light focus:border-bt-cobalt">
+                </div>
+                <div id="test-count-indicator" class="font-mono text-[11px] font-bold text-zinc-600">SHOWING 24 OF 24 TESTS</div>
+              </div>
+              <div id="test-category-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Sticky Scope Builder Bar -->
+            <div class="sticky top-[70px] z-30 rounded-md bg-bt-panel text-white border border-bt-border px-4 sm:px-5 py-3 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span id="selected-count-badge" class="inline-flex items-center justify-center min-w-[32px] h-8 px-2 rounded bg-white text-zinc-900 font-mono font-extrabold text-sm tabular-nums">0</span>
+                <div>
+                  <div id="selected-summary-text" class="text-sm font-bold text-white">0 tests selected for Quotation Scope</div>
+                  <div class="text-[11px] text-zinc-400">Auto-syncs with WhatsApp, Executive PDF Scope Sheet &amp; Dispatch Form.</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-xs w-full lg:w-auto">
+                <button type="button" onclick="openWhatsAppScope()" class="flex-1 sm:flex-none px-4 py-2 rounded bg-bt-pass hover:bg-bt-passDark text-white font-bold transition inline-flex items-center justify-center"><i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i>WHATSAPP SCOPE</button>
+                <button type="button" onclick="printScopePDF()" class="flex-1 sm:flex-none px-4 py-2 rounded bg-bt-surface hover:bg-zinc-700 text-zinc-100 border border-bt-border font-bold transition inline-flex items-center justify-center"><i class="fa-solid fa-print mr-1.5 text-zinc-400"></i>PRINT PDF</button>
+                <button type="button" onclick="navigateTo('contact')" class="flex-1 sm:flex-none px-4 py-2 rounded bg-bt-cobalt hover:bg-bt-cobaltDark text-white font-bold transition">REQUEST TAC</button>
+              </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block rounded-md bg-bt-light border border-bt-line overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-bt-panel text-zinc-200 text-[11px] font-mono uppercase border-b border-bt-border">
+                    <th class="py-3.5 px-4 w-12 text-center">Sel.</th>
+                    <th class="py-3.5 px-3 w-14">Sr.</th>
+                    <th class="py-3.5 px-4">Test / Item Description</th>
+                    <th class="py-3.5 px-4 w-32">Standard</th>
+                    <th class="py-3.5 px-4 w-48">Category</th>
+                    <th class="py-3.5 px-4 w-28 text-right">Specs</th>
+                  </tr>
+                </thead>
+                <tbody id="test-matrix-table-body" class="divide-y divide-bt-line text-sm"></tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Stacked Cards -->
+            <div id="test-matrix-mobile-cards" class="block md:hidden space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 04: 5 VEHICLE VERTICALS -->
+      <section id="page-customers" class="page-section hidden">
+        <div class="bg-bt-bg text-white py-10 border-b border-bt-border">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="font-mono text-[11px] text-zinc-400 font-bold uppercase tracking-widest">SECTION 04 // SPECIALIZED VEHICLE VERTICALS</div>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">Design &amp; Homologation Across 5 Vehicle Categories</h2>
+            <p class="text-zinc-400 text-sm max-w-3xl mt-2">Select a vehicle vertical to inspect applicable Indian Automotive Industry Standards (AIS) and engineering scope.</p>
+          </div>
+        </div>
+        <div class="py-12 bg-bt-gray">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div id="vertical-tabs" class="flex flex-wrap gap-2" role="tablist"></div>
+            <div id="vertical-panel" class="rounded-md bg-bt-light border border-bt-line p-6 sm:p-8"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 05: ENGINEERING WORKBENCH -->
+      <section id="page-estimator" class="page-section hidden">
+        <div class="bg-bt-bg text-white py-10 border-b border-bt-border">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] text-zinc-400 font-bold uppercase tracking-widest">SECTION 05 // INTERACTIVE ENGINEERING WORKBENCH</div>
+              <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">Rule 93 Validator, Axle / CG Calculator &amp; TAC Estimator</h2>
+              <p class="text-zinc-400 text-sm max-w-3xl mt-2">Pre-check CMVR Rule 93 dimensions, verify Front/Rear axle load distribution and static tilt rollover stability, and generate your AIS scope profile.</p>
+            </div>
+            <button type="button" onclick="printScopePDF()" class="bg-bt-panel hover:bg-bt-surface text-zinc-200 border border-bt-border px-4 py-2 rounded-md font-mono text-xs font-bold transition"><i class="fa-solid fa-print mr-2 text-zinc-400"></i>PRINT SCOPE PDF</button>
+          </div>
+        </div>
+
+        <div class="py-12 bg-bt-gray">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <!-- TOOL 01 -->
+            <div class="bg-bt-light border border-bt-line rounded-md overflow-hidden">
+              <div class="bg-bt-panel text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs border-b border-bt-border">
+                <span class="font-bold text-zinc-100"><i class="fa-solid fa-ruler-combined mr-2 text-zinc-400"></i>TOOL 01 // CMVR RULE 93 &amp; AIS 052 DIMENSIONAL CHECKER</span>
+                <span id="r93OverallBadge" class="px-2.5 py-0.5 rounded bg-bt-pass/15 text-bt-pass border border-bt-pass/40 font-bold">STATUS: ALL PASS</span>
+              </div>
+              <div class="px-6 pt-4 pb-3 border-b border-bt-line bg-bt-gray flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="text-zinc-500 font-bold uppercase mr-1">LIMIT CLASS:</span>
+                <button type="button" onclick="setRule93Class('std_ac')" id="r93-cls-std_ac" class="r93-class-btn px-3 py-1.5 rounded border font-bold transition bg-bt-panel text-white border-bt-panel">4x2 AC (12m/3.8m)</button>
+                <button type="button" onclick="setRule93Class('std_nac')" id="r93-cls-std_nac" class="r93-class-btn px-3 py-1.5 rounded border font-bold transition bg-bt-light text-zinc-700 border-bt-line hover:border-zinc-900">4x2 NON-AC (12m/3.6m)</button>
+                <button type="button" onclick="setRule93Class('multi')" id="r93-cls-multi" class="r93-class-btn px-3 py-1.5 rounded border font-bold transition bg-bt-light text-zinc-700 border-bt-line hover:border-zinc-900">MULTI-AXLE (15m/3.8m)</button>
+                <button type="button" onclick="setRule93Class('mini')" id="r93-cls-mini" class="r93-class-btn px-3 py-1.5 rounded border font-bold transition bg-bt-light text-zinc-700 border-bt-line hover:border-zinc-900">MINI / AMB / CRV</button>
+              </div>
+              <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono">
+                  <div><label for="calcWb" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Wheelbase — WB (mm)</label><input id="calcWb" type="number" value="5800" oninput="runRule93Calc()" class="tabular-nums w-full px-3 py-2.5 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray focus:bg-bt-light focus:outline-none focus:border-bt-cobalt"></div>
+                  <div><label for="calcRoh" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Rear Overhang — ROH (mm)</label><input id="calcRoh" type="number" value="3200" oninput="runRule93Calc()" class="tabular-nums w-full px-3 py-2.5 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray focus:bg-bt-light focus:outline-none focus:border-bt-cobalt"></div>
+                  <div><label for="calcLength" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Overall Length (mm)</label><input id="calcLength" type="number" value="11500" oninput="runRule93Calc()" class="tabular-nums w-full px-3 py-2.5 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray focus:bg-bt-light focus:outline-none focus:border-bt-cobalt"></div>
+                  <div><label for="calcWidth" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Overall Width (mm)</label><input id="calcWidth" type="number" value="2550" oninput="runRule93Calc()" class="tabular-nums w-full px-3 py-2.5 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray focus:bg-bt-light focus:outline-none focus:border-bt-cobalt"></div>
+                  <div><label for="calcHeight" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Overall Height (mm)</label><input id="calcHeight" type="number" value="3650" oninput="runRule93Calc()" class="tabular-nums w-full px-3 py-2.5 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray focus:bg-bt-light focus:outline-none focus:border-bt-cobalt"></div>
+                  <div><label for="calcStep" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">First Step Height (mm)</label><input id="calcStep" type="number" value="360" oninput="runRule93Calc()" class="tabular-nums w-full px-3 py-2.5 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray focus:bg-bt-light focus:outline-none focus:border-bt-cobalt"></div>
+                </div>
+                <div class="lg:col-span-5 bg-bt-bg text-white rounded-md border border-bt-border p-4 font-mono text-xs space-y-2.5">
+                  <div class="text-[10px] text-zinc-500 uppercase pb-2 border-b border-bt-border">LIVE TOLERANCE DIAGNOSTICS</div>
+                  <div class="flex items-center justify-between"><span class="text-zinc-400">ROH / WB RATIO (&le; 60%):</span><span id="resRoh" class="font-bold text-bt-pass tabular-nums"></span></div>
+                  <div class="flex items-center justify-between"><span class="text-zinc-400">MAX ALLOWABLE ROH:</span><span id="resMaxRoh" class="font-bold text-white tabular-nums"></span></div>
+                  <div class="flex items-center justify-between"><span id="lblLenLim" class="text-zinc-400"></span><span id="resLength" class="font-bold text-bt-pass tabular-nums"></span></div>
+                  <div class="flex items-center justify-between"><span id="lblWidthLim" class="text-zinc-400"></span><span id="resWidth" class="font-bold text-bt-pass tabular-nums"></span></div>
+                  <div class="flex items-center justify-between"><span id="lblHeightLim" class="text-zinc-400"></span><span id="resHeight" class="font-bold text-bt-pass tabular-nums"></span></div>
+                  <div class="flex items-center justify-between"><span id="lblStepLim" class="text-zinc-400"></span><span id="resStep" class="font-bold text-bt-pass tabular-nums"></span></div>
+                  <div class="pt-3 border-t border-bt-border"><button type="button" onclick="sendRule93WhatsApp()" class="w-full bg-bt-pass hover:bg-bt-passDark text-white py-2.5 rounded font-bold inline-flex items-center justify-center transition"><i class="fa-brands fa-whatsapp mr-2 text-sm"></i>SEND DIMENSIONS FOR CAD AUDIT</button></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOOL 02 -->
+            <div class="bg-bt-light border border-bt-line rounded-md overflow-hidden">
+              <div class="bg-bt-panel text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs border-b border-bt-border">
+                <span class="font-bold text-zinc-100"><i class="fa-solid fa-scale-balanced mr-2 text-zinc-400"></i>TOOL 02 // AXLE LOAD, CG &amp; 28&deg; TILT STABILITY</span>
+                <span id="axleOverallBadge" class="px-2.5 py-0.5 rounded bg-bt-pass/15 text-bt-pass border border-bt-pass/40 font-bold">AXLES &amp; CG: PASS</span>
+              </div>
+              <div class="px-6 pt-4 pb-3 border-b border-bt-line bg-bt-gray flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="text-zinc-500 font-bold uppercase mr-1">PRESET:</span>
+                <button type="button" onclick="applyAxlePreset('midi')" id="preset-midi" class="axle-preset-btn px-3 py-1.5 rounded border font-bold transition bg-bt-light text-zinc-700 border-bt-line">4x2 MIDI (10.5T)</button>
+                <button type="button" onclick="applyAxlePreset('std')" id="preset-std" class="axle-preset-btn px-3 py-1.5 rounded border font-bold transition bg-bt-panel text-white border-bt-panel">4x2 STD BUS (16.2T)</button>
+                <button type="button" onclick="applyAxlePreset('coach')" id="preset-coach" class="axle-preset-btn px-3 py-1.5 rounded border font-bold transition bg-bt-light text-zinc-700 border-bt-line">4x2 COACH (18.5T)</button>
+                <button type="button" onclick="applyAxlePreset('multi')" id="preset-multi" class="axle-preset-btn px-3 py-1.5 rounded border font-bold transition bg-bt-light text-zinc-700 border-bt-line">6x2 MULTI-AXLE (25T)</button>
+              </div>
+              <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 font-mono">
+                  <div><label for="cgWb" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Wheelbase (mm)</label><input id="cgWb" type="number" value="5800" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div><label for="cgTrack" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Rear Track Width (mm)</label><input id="cgTrack" type="number" value="2020" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div><label for="cgChFront" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Chassis Kerb — Front (kg)</label><input id="cgChFront" type="number" value="2850" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div><label for="cgChRear" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Chassis Kerb — Rear (kg)</label><input id="cgChRear" type="number" value="2600" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div><label for="cgBodyWt" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Body + AC Tare (kg)</label><input id="cgBodyWt" type="number" value="4400" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div><label for="cgBodyDist" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Body CG from Front (mm)</label><input id="cgBodyDist" type="number" value="3650" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div><label for="cgPayWt" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Payload / Pax (kg)</label><input id="cgPayWt" type="number" value="4800" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div><label for="cgPayDist" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Payload CG from Front (mm)</label><input id="cgPayDist" type="number" value="3750" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div><label for="cgPayHeight" class="block text-[11px] font-bold text-zinc-600 uppercase mb-1">Payload CG Height Z (mm)</label><input id="cgPayHeight" type="number" value="1850" oninput="runAxleCgCalc()" class="tabular-nums w-full px-3 py-2 rounded border border-bt-line text-sm font-bold text-zinc-900 bg-bt-gray"></div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div><label for="cgFawLim" class="block text-[10px] font-bold text-zinc-600 uppercase mb-1">FAW Limit</label><input id="cgFawLim" type="number" value="6500" oninput="runAxleCgCalc()" class="tabular-nums w-full px-2.5 py-2 rounded border border-bt-line text-xs font-bold text-zinc-900 bg-bt-gray"></div>
+                    <div><label for="cgRawLim" class="block text-[10px] font-bold text-zinc-600 uppercase mb-1">RAW Limit</label><input id="cgRawLim" type="number" value="10200" oninput="runAxleCgCalc()" class="tabular-nums w-full px-2.5 py-2 rounded border border-bt-line text-xs font-bold text-zinc-900 bg-bt-gray"></div>
+                  </div>
+                </div>
+                <div class="lg:col-span-6 bg-bt-bg text-white rounded-md border border-bt-border p-4 font-mono text-xs space-y-4">
+                  <div class="flex justify-between items-center pb-2 border-b border-bt-border"><span class="text-[10px] text-zinc-500 uppercase">FREE-BODY &amp; CG TELEMETRY</span><span id="outCgStatusText" class="text-[10px] font-bold text-bt-pass">COMPLIANT</span></div>
+                  <svg id="cgDiagramSvg" viewBox="0 0 460 120" class="w-full h-auto bg-bt-panel rounded border border-bt-border">
+                    <line x1="25" y1="92" x2="435" y2="92" stroke="#3F3F46" stroke-width="1.2" stroke-dasharray="4 3"/>
+                    <rect x="48" y="24" width="364" height="54" rx="4" fill="#1C1C20" stroke="#71717A" stroke-width="1.2"/>
+                    <circle cx="110" cy="88" r="11" fill="#09090B" stroke="#E4E4E7" stroke-width="2"/><circle cx="330" cy="88" r="11" fill="#09090B" stroke="#E4E4E7" stroke-width="2"/>
+                    <text x="110" y="112" text-anchor="middle" fill="#A1A1AA" font-size="8.5" font-family="JetBrains Mono, monospace">FRONT AXLE</text>
+                    <text x="330" y="112" text-anchor="middle" fill="#A1A1AA" font-size="8.5" font-family="JetBrains Mono, monospace">REAR AXLE</text>
+                    <g id="cgMarkerGroup" transform="translate(230, 52)"><circle r="8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.8"/><line x1="-12" y1="0" x2="12" y2="0" stroke="#FFFFFF" stroke-width="0.9"/><line x1="0" y1="-12" x2="0" y2="12" stroke="#FFFFFF" stroke-width="0.9"/><text y="-13" text-anchor="middle" fill="#FFFFFF" font-size="8" font-family="JetBrains Mono, monospace" font-weight="700">CG</text></g>
+                  </svg>
+                  <div class="space-y-3">
+                    <div><div class="flex justify-between mb-1"><span class="text-zinc-400">FRONT AXLE (FAW)</span><span id="outFawText" class="font-bold tabular-nums"></span></div><div class="w-full h-2 bg-bt-surface rounded overflow-hidden"><div id="barFaw" class="h-full transition-all duration-200"></div></div></div>
+                    <div><div class="flex justify-between mb-1"><span class="text-zinc-400">REAR AXLE (RAW)</span><span id="outRawText" class="font-bold tabular-nums"></span></div><div class="w-full h-2 bg-bt-surface rounded overflow-hidden"><div id="barRaw" class="h-full transition-all duration-200"></div></div></div>
+                    <div><div class="flex justify-between mb-1"><span class="text-zinc-400">TOTAL GVW</span><span id="outGvwText" class="font-bold tabular-nums"></span></div><div class="w-full h-2 bg-bt-surface rounded overflow-hidden"><div id="barGvw" class="h-full transition-all duration-200"></div></div></div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 pt-2 border-t border-bt-border">
+                    <div class="bg-bt-panel border border-bt-border rounded p-2.5"><div class="text-[10px] text-zinc-500">CG (X / Z HEIGHT)</div><div id="outCgCoords" class="font-bold text-white mt-0.5 tabular-nums"></div></div>
+                    <div class="bg-bt-panel border border-bt-border rounded p-2.5"><div class="text-[10px] text-zinc-500">TILT STABILITY (&ge; 28&deg;)</div><div id="outSrtText" class="font-bold mt-0.5 tabular-nums"></div></div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="copyAxleCgReport()" class="bg-bt-surface hover:bg-zinc-700 text-zinc-100 border border-bt-border py-2.5 rounded font-bold transition"><i class="fa-regular fa-copy mr-1.5"></i>COPY REPORT</button>
+                    <button type="button" onclick="sendAxleCgWhatsApp()" class="bg-bt-pass hover:bg-bt-passDark text-white py-2.5 rounded font-bold transition inline-flex items-center justify-center"><i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i>WHATSAPP ENGINEER</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOOL 03 -->
+            <div class="bg-bt-light border border-bt-line rounded-md overflow-hidden">
+              <div class="bg-bt-panel text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs border-b border-bt-border">
+                <span class="font-bold text-zinc-100"><i class="fa-solid fa-clipboard-check mr-2 text-zinc-400"></i>TOOL 03 // AIS TAC SCOPE &amp; TIMELINE ESTIMATOR</span>
+                <span class="text-zinc-400">SELECT PARAMETERS</span>
+              </div>
+              <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 space-y-5 font-mono text-xs">
+                  <div>
+                    <div class="text-[11px] font-bold text-zinc-600 uppercase mb-2">1. Vehicle Vertical</div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" data-est-param="body" data-est-val="bus" onclick="setEstParam('body','bus')" class="est-btn py-2 px-3 rounded border font-bold text-left transition">Bus (AIS 052)</button>
+                      <button type="button" data-est-param="body" data-est-val="school" onclick="setEstParam('body','school')" class="est-btn py-2 px-3 rounded border font-bold text-left transition">School (AIS 063)</button>
+                      <button type="button" data-est-param="body" data-est-val="sleeper" onclick="setEstParam('body','sleeper')" class="est-btn py-2 px-3 rounded border font-bold text-left transition">Sleeper (AIS 119)</button>
+                      <button type="button" data-est-param="body" data-est-val="ambulance" onclick="setEstParam('body','ambulance')" class="est-btn py-2 px-3 rounded border font-bold text-left transition">Ambulance (AIS 125)</button>
+                      <button type="button" data-est-param="body" data-est-val="caravan" onclick="setEstParam('body','caravan')" class="est-btn py-2 px-3 rounded border font-bold text-left transition col-span-2">Caravan / Motorhome (AIS 124)</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-bold text-zinc-600 uppercase mb-2">2. Vehicle Category</div>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button type="button" data-est-param="cls" data-est-val="M2" onclick="setEstParam('cls','M2')" class="est-btn py-2 px-2 rounded border font-bold text-center transition">M2 (&le;5T)</button>
+                      <button type="button" data-est-param="cls" data-est-val="M3" onclick="setEstParam('cls','M3')" class="est-btn py-2 px-2 rounded border font-bold text-center transition">M3 (4x2)</button>
+                      <button type="button" data-est-param="cls" data-est-val="M3M" onclick="setEstParam('cls','M3M')" class="est-btn py-2 px-2 rounded border font-bold text-center transition">M3 Multi</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-bold text-zinc-600 uppercase mb-2">3. Approval Type</div>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button type="button" data-est-param="scope" data-est-val="new" onclick="setEstParam('scope','new')" class="est-btn py-2 px-2 rounded border font-bold text-center transition">New TAC</button>
+                      <button type="button" data-est-param="scope" data-est-val="ext" onclick="setEstParam('scope','ext')" class="est-btn py-2 px-2 rounded border font-bold text-center transition">Extension</button>
+                      <button type="button" data-est-param="scope" data-est-val="cop" onclick="setEstParam('scope','cop')" class="est-btn py-2 px-2 rounded border font-bold text-center transition">CoP / AIS 153</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 bg-bt-bg text-white rounded-md border border-bt-border p-5 space-y-4">
+                  <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-bt-border">
+                    <div><div class="font-mono text-[10px] text-zinc-500 uppercase">RECOMMENDED HOMOLOGATION PROFILE</div><h3 id="estResultTitle" class="text-xl font-black mt-0.5"></h3></div>
+                    <div class="sm:text-right font-mono"><div class="text-[10px] text-zinc-500 uppercase">EST. TIMELINE</div><div id="estTimeline" class="text-base font-bold text-white tabular-nums"></div></div>
+                  </div>
+                  <div><div class="font-mono text-[10px] text-zinc-500 uppercase mb-2">MANDATORY AIS STANDARDS</div><div id="estStandardsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-bt-border">
+                    <div><div class="font-mono text-[10px] text-zinc-500 uppercase mb-1.5">KEY TESTS</div><ul id="estTestsList" class="text-xs text-zinc-300 space-y-1"></ul></div>
+                    <div><div class="font-mono text-[10px] text-zinc-500 uppercase mb-1.5">AGENCY RECOMMENDATION</div><p id="estAgencyText" class="text-xs text-zinc-400 leading-relaxed"></p></div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 font-mono text-xs">
+                    <button type="button" onclick="applyEstimatorToContact()" class="bg-bt-cobalt hover:bg-bt-cobaltDark text-white py-2.5 px-3 rounded font-bold transition">REQUEST TAC</button>
+                    <button type="button" onclick="copyEstimatorSummary()" class="bg-bt-surface hover:bg-zinc-700 text-zinc-100 border border-bt-border py-2.5 px-3 rounded font-bold transition">COPY MATRIX</button>
+                    <button type="button" onclick="sendEstimatorToWhatsApp()" class="bg-bt-pass hover:bg-bt-passDark text-white py-2.5 px-3 rounded font-bold transition inline-flex items-center justify-center"><i class="fa-brands fa-whatsapp mr-1.5"></i>WHATSAPP</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 06: DISPATCH, NEDUMBASSERY HQ & GOOGLE MAP -->
+      <section id="page-contact" class="page-section hidden">
+        <div class="bg-bt-bg text-white py-10 border-b border-bt-border">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="font-mono text-[11px] text-zinc-400 font-bold uppercase tracking-widest">SECTION 06 // TECHNICAL DISPATCH</div>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">Connect With Bus Tech Engineering</h2>
+            <p class="text-zinc-400 text-sm max-w-3xl mt-2">Submit your chassis details and selected 24-test scope directly to our Nedumbassery engineering desk. Drafts auto-save locally.</p>
+          </div>
+        </div>
+
+        <div class="py-12 bg-bt-gray">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-bt-light border border-bt-line rounded-md p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-5 border-b border-bt-line">
+                <div class="font-mono text-xs font-bold text-zinc-900 uppercase"><i class="fa-solid fa-file-signature mr-2 text-zinc-500"></i>HOMOLOGATION &amp; SCOPE QUOTATION</div>
+                <button type="button" onclick="printScopePDF()" class="px-3 py-1.5 rounded border border-bt-line bg-bt-gray hover:bg-zinc-200 font-mono text-[10px] font-bold text-zinc-900"><i class="fa-solid fa-print mr-1"></i>PRINT PDF SCOPE</button>
+              </div>
+              <form id="tacInquiryForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div><label for="fCompany" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase mb-1">Company / Body Builder *</label><input id="fCompany" type="text" required placeholder="e.g. Apex Coach Builders" class="w-full px-3.5 py-2.5 rounded border border-bt-line bg-bt-gray focus:bg-bt-light text-sm text-zinc-900 focus:outline-none focus:border-bt-cobalt"></div>
+                  <div><label for="fPerson" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase mb-1">Contact Name *</label><input id="fPerson" type="text" required placeholder="Full Name &amp; Designation" class="w-full px-3.5 py-2.5 rounded border border-bt-line bg-bt-gray focus:bg-bt-light text-sm text-zinc-900 focus:outline-none focus:border-bt-cobalt"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div><label for="fEmail" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase mb-1">Email Address *</label><input id="fEmail" type="email" required placeholder="engineering@coachbuilder.in" class="w-full px-3.5 py-2.5 rounded border border-bt-line bg-bt-gray focus:bg-bt-light text-sm text-zinc-900 focus:outline-none focus:border-bt-cobalt"></div>
+                  <div><label for="fPhone" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase mb-1">Phone / WhatsApp *</label><input id="fPhone" type="tel" required placeholder="+91 9846 26 4646" class="w-full px-3.5 py-2.5 rounded border border-bt-line bg-bt-gray focus:bg-bt-light text-sm text-zinc-900 focus:outline-none focus:border-bt-cobalt"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="fCategory" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase mb-1">Vehicle Category</label>
+                    <select id="fCategory" class="w-full px-3.5 py-2.5 rounded border border-bt-line bg-bt-gray focus:bg-bt-light text-sm text-zinc-900 focus:outline-none focus:border-bt-cobalt">
+                      <option value="Bus (AIS 052 Rev. 1)">Bus (AIS 052 Rev. 1)</option>
+                      <option value="School Bus (AIS 063 + AIS 052)">School Bus (AIS 063 + AIS 052)</option>
+                      <option value="Sleeper Bus (AIS 119 + AIS 135)">Sleeper Bus (AIS 119 + AIS 135)</option>
+                      <option value="Ambulance (AIS 125 Part 1)">Ambulance (AIS 125 Part 1)</option>
+                      <option value="Caravan / Motorhome (AIS 124)">Caravan / Motorhome (AIS 124)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="fAgency" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase mb-1">Preferred Agency</label>
+                    <select id="fAgency" class="w-full px-3.5 py-2.5 rounded border border-bt-line bg-bt-gray focus:bg-bt-light text-sm text-zinc-900 focus:outline-none focus:border-bt-cobalt">
+                      <option value="ICAT (Manesar)">ICAT (Manesar)</option>
+                      <option value="ARAI (Pune)">ARAI (Pune)</option>
+                      <option value="CIRT (Pune)">CIRT (Pune)</option>
+                      <option value="GARC (Chennai)">GARC (Chennai)</option>
+                      <option value="VRDE (Ahmednagar)">VRDE (Ahmednagar)</option>
+                      <option value="NATRAX (Indore)">NATRAX (Indore)</option>
+                      <option value="Need Agency Guidance">Need Agency Guidance</option>
+                    </select>
+                  </div>
+                </div>
+                <div><label for="fChassis" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase mb-1">Chassis OEM / Model</label><input id="fChassis" type="text" placeholder="e.g. Ashok Leyland / Tata / BharatBenz / Force" class="w-full px-3.5 py-2.5 rounded border border-bt-line bg-bt-gray focus:bg-bt-light text-sm text-zinc-900 focus:outline-none focus:border-bt-cobalt"></div>
+                <div>
+                  <div class="flex items-center justify-between mb-1"><label for="selected-tests-input" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase">Selected Tests from 24-Test Matrix</label><button type="button" onclick="navigateTo('standards')" class="font-mono text-[10px] font-bold text-zinc-900 underline">EDIT TESTS</button></div>
+                  <textarea id="selected-tests-input" rows="3" readonly placeholder="No specific tests checked yet. Select tests in 03. 24 TESTS or submit for full vehicle homologation." class="w-full px-3.5 py-2.5 rounded bg-bt-gray border border-bt-line text-xs font-mono text-zinc-800"></textarea>
+                </div>
+                <div><label for="fDetails" class="block font-mono text-[11px] font-bold text-zinc-600 uppercase mb-1">Project Notes / Wheelbase / Seating</label><textarea id="fDetails" rows="3" placeholder="Optional: state, wheelbase, seating/berth count, or target approval timeline..." class="w-full px-3.5 py-2.5 rounded border border-bt-line bg-bt-gray focus:bg-bt-light text-sm text-zinc-900 focus:outline-none focus:border-bt-cobalt"></textarea></div>
+
+                <div id="formSuccessMessage" class="hidden p-4 bg-emerald-50 border border-bt-pass/50 text-zinc-900 rounded-md space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm text-emerald-900"><i class="fa-solid fa-circle-check text-bt-pass mr-1.5"></i>Technical Dossier Ready</span><span id="ticketRefId" class="font-mono text-xs font-bold bg-bt-light px-2.5 py-1 rounded border border-bt-line"></span></div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="sendLastTicketToWhatsApp()" class="inline-flex items-center bg-bt-pass hover:bg-bt-passDark text-white px-3.5 py-2 rounded font-mono text-xs font-bold transition"><i class="fa-brands fa-whatsapp mr-2 text-sm"></i>SEND VIA WHATSAPP</button>
+                    <a id="mailtoFallbackLink" href="mailto:Sreekanthpadmarajan@gmail.com" class="inline-flex items-center bg-bt-panel text-white px-3.5 py-2 rounded font-mono text-xs font-bold transition">OPEN IN EMAIL</a>
+                    <button type="button" onclick="copyText(buildEnquiryDossierText(), 'Technical dossier copied!')" class="inline-flex items-center bg-bt-light border border-bt-line text-zinc-900 px-3.5 py-2 rounded font-mono text-xs font-bold transition">COPY DOSSIER</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 font-mono text-xs">
+                  <button id="submit-enquiry-btn" type="submit" class="bg-bt-cobalt hover:bg-bt-cobaltDark text-white py-3.5 rounded-md font-bold transition">REQUEST TAC</button>
+                  <button type="button" onclick="openWhatsAppScope()" class="bg-bt-pass hover:bg-bt-passDark text-white py-3.5 rounded-md font-bold transition inline-flex items-center justify-center"><i class="fa-brands fa-whatsapp mr-2 text-sm"></i>SEND VIA WHATSAPP</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-bt-panel text-white border border-bt-border rounded-md p-6 space-y-4">
+                <div class="font-mono text-xs font-bold text-zinc-200 uppercase border-b border-bt-border pb-2.5"><i class="fa-solid fa-building-columns mr-2 text-zinc-400"></i>REGISTERED OFFICE</div>
+                <div class="p-3 rounded bg-bt-bg border border-bt-border text-xs text-zinc-300 leading-relaxed">
+                  <i class="fa-solid fa-plane-arrival text-zinc-400 mr-2"></i><strong class="text-white">Pan-India Access:</strong> ~10 minutes from <strong class="text-white">Cochin International Airport (COK)</strong> for seamless OEM &amp; body builder visits.
+                </div>
+                <div class="text-xs sm:text-sm space-y-3 text-zinc-300">
+                  <p class="flex items-start"><i class="fa-solid fa-location-dot text-zinc-500 mt-1 mr-3 w-4 shrink-0"></i><span><strong class="text-white">Bus Tech Engineering</strong><br>No.294/16, 'Nandanam', Kongothra Lane,<br>Parakkadavu, Nedumbassery,<br>Ernakulam, Kerala - 683 585</span></p>
+                  <p class="flex items-center justify-between gap-2"><span class="flex items-center"><i class="fa-solid fa-phone text-zinc-500 mr-3 w-4 shrink-0"></i><a href="tel:+919846264646" class="font-mono hover:text-white transition">+91 9846 26 4646</a></span><button type="button" onclick="copyText('+91 9846 26 4646', 'Phone number copied!')" class="font-mono text-[10px] bg-bt-surface hover:bg-zinc-700 border border-bt-border px-2.5 py-1 rounded text-zinc-200">COPY</button></p>
+                  <p class="flex items-center justify-between gap-2"><span class="flex items-center truncate"><i class="fa-solid fa-envelope text-zinc-500 mr-3 w-4 shrink-0"></i><a href="mailto:Sreekanthpadmarajan@gmail.com" class="hover:text-white transition truncate">Sreekanthpadmarajan@gmail.com</a></span><button type="button" onclick="copyText('Sreekanthpadmarajan@gmail.com', 'Email copied!')" class="font-mono text-[10px] bg-bt-surface hover:bg-zinc-700 border border-bt-border px-2.5 py-1 rounded text-zinc-200 shrink-0">COPY</button></p>
+                </div>
+                <button type="button" onclick="openWhatsAppScope()" class="w-full bg-bt-pass hover:bg-bt-passDark text-white py-2.5 rounded-md font-mono text-xs font-bold inline-flex items-center justify-center transition"><i class="fa-brands fa-whatsapp mr-2 text-sm"></i>CHAT ON WHATSAPP (+91 9846 26 4646)</button>
+              </div>
+
+              <!-- Lazy Google Map -->
+              <div class="rounded-md overflow-hidden border border-bt-line bg-bt-light">
+                <iframe title="Bus Tech Engineering — Parakkadavu, Nedumbassery, Ernakulam, Kerala" src="https://maps.google.com/maps?q=Parakkadavu,+Nedumbassery,+Ernakulam,+Kerala+683585&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="230" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (#09090B) -->
+    <footer class="bg-bt-bg text-zinc-400 text-xs border-t border-bt-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="lg:col-span-2 space-y-3.5">
+            <a href="#home" onclick="navigateTo('home'); return false;" class="inline-block"><img src="bustech-logo-transparent.png" onerror="this.onerror=null; this.src='bustech-logo.jpeg'; this.className='h-8 w-auto rounded bg-white px-2 py-0.5 object-contain';" alt="Bus Tech Engineering" class="h-9 w-auto object-contain"></a>
+            <p class="text-zinc-400 leading-relaxed max-w-sm">Pan-India automotive design and CMVR homologation consultancy for Buses, School Buses, Sleeper Buses, Ambulances, and Caravans.</p>
+            <div class="font-mono text-[11px] text-zinc-500">No.294/16, 'Nandanam', Parakkadavu, Nedumbassery, Ernakulam, Kerala - 683 585</div>
+          </div>
+          <div>
+            <h4 class="font-mono text-white font-bold uppercase mb-3 text-[11px]">Quick Links</h4>
+            <ul class="space-y-2">
+              <li><a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-white transition">01. CAD Overview</a></li>
+              <li><a href="#services" onclick="navigateTo('services'); return false;" class="hover:text-white transition">02. 6-Stage CMVR Process</a></li>
+              <li><a href="#standards" onclick="navigateTo('standards'); return false;" class="hover:text-white transition">03. 24-Test AIS 052 Matrix</a></li>
+              <li><a href="#customers" onclick="navigateTo('customers'); return false;" class="hover:text-white transition">04. 5 Vehicle Verticals</a></li>
+              <li><a href="#estimator" onclick="navigateTo('estimator'); return false;" class="hover:text-white transition">05. Rule 93 &amp; CG Calc</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-mono text-white font-bold uppercase mb-3 text-[11px]">Rule 126 Agencies</h4>
+            <ul class="space-y-2 font-mono text-[11px]">
+              <li>ICAT — Manesar, HR</li><li>ARAI — Pune, MH</li><li>CIRT — Pune, MH</li><li>GARC — Chennai, TN</li><li>VRDE — Ahmednagar, MH</li><li>NATRAX — Indore, MP</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 pt-5 border-t border-bt-border flex flex-col sm:flex-row justify-between items-center font-mono text-[11px] text-zinc-500 gap-3">
+          <div>&copy; <span id="currentYear"></span> BUS TECH ENGINEERING. ALL RIGHTS RESERVED.</div>
+          <div>AIS 052 &bull; AIS 063 &bull; AIS 119 &bull; AIS 125 &bull; AIS 124 &bull; AIS 135 &bull; AIS 140</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div id="toastContainer" class="fixed bottom-20 right-5 z-50 pointer-events-none flex flex-col items-end space-y-2"></div>
+
+    <!-- FLOATING WHATSAPP -->
+    <button type="button" onclick="openWhatsAppScope()" aria-label="WhatsApp Bus Tech Engineering" class="fixed bottom-5 right-5 z-50 flex items-center bg-bt-pass hover:bg-bt-passDark text-white pl-4 pr-5 py-3 rounded-full shadow-2xl border border-emerald-400/40 transition transform hover:-translate-y-0.5">
+      <span class="relative flex h-2 w-2 mr-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span></span>
+      <i class="fa-brands fa-whatsapp text-xl mr-2"></i>
+      <span class="font-mono text-xs font-bold tracking-wide hidden sm:inline">WHATSAPP DESK</span>
+      <span class="font-mono text-xs font-bold tracking-wide sm:hidden">CHAT</span>
+    </button>
+  </div>
+
+  <!-- MODULAR JS -->
+  <script src="js/data.js"></script>
+  <script src="js/cad3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* ==========================================================================
+   BUS TECH ENGINEERING — DESIGN SYSTEM, CAD & PRINT STYLES
+   Strict 85 / 10 / 5 Palette:
+   - 85% Monochrome: #09090B (Matte Black), #141417 (Carbon),
+                     #FFFFFF (White), #F4F4F5 (Technical Gray),
+                     #27272A (Dark Hairline), #D4D4D8 (Light Hairline)
+   - 10% Cobalt:     #2563EB / #1D4ED8 (CTAs, active nav, active hotspot ONLY)
+   - 5% Status:      #10B981 (PASS / WhatsApp), #EF4444 (FAIL / OVERLOAD)
+   ========================================================================== */
+
+:root {
+  --bt-bg: #09090B;
+  --bt-panel: #141417;
+  --bt-surface: #1C1C20;
+  --bt-border-dark: #27272A;
+
+  --bt-light: #FFFFFF;
+  --bt-gray: #F4F4F5;
+  --bt-border-light: #D4D4D8;
+
+  --bt-cobalt: #2563EB;
+  --bt-cobalt-hover: #1D4ED8;
+
+  --bt-pass: #10B981;
+  --bt-pass-hover: #059669;
+  --bt-fail: #EF4444;
+  --bt-fail-hover: #DC2626;
+}
+
+/* Precision scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bt-panel); }
+::-webkit-scrollbar-thumb { background: #3F3F46; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #52525B; }
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Engineering grid canvas for dark hero & CAD view */
+.cad-grid-bg {
+  background-color: var(--bt-bg);
+  background-image:
+    linear-gradient(to right, rgba(39, 39, 42, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 39, 42, 0.42) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Subtle section fade-in on route switch */
+.page-section.block {
+  animation: btSectionFade 0.2s ease-out;
+}
+@keyframes btSectionFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Active CAD hotspot pulse ring (Cobalt only) */
+@keyframes cobaltPulse {
+  0%   { transform: scale(1); opacity: 0.72; }
+  70%  { transform: scale(1.85); opacity: 0; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+.hotspot-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cobaltPulse 2s ease-out infinite;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--bt-cobalt);
+  outline-offset: 2px;
+}
+
+#cadHotspotLayer circle {
+  transition: fill 0.16s ease, stroke 0.16s ease;
+}
+
+/* Dedicated Print-Only Executive A4 PDF Scope Sheet */
+#print-scope-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #09090B !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #print-scope-sheet {
+    display: block !important;
+  }
+  #print-scope-sheet table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  #print-scope-sheet th,
+  #print-scope-sheet td {
+    border: 1px solid #D4D4D8 !important;
+    padding: 6px 8px !important;
+    font-size: 10.5px !important;
+    text-align: left !important;
+    vertical-align: top;
+  }
+  #print-scope-sheet th {
+    background-color: #F4F4F5 !important;
+    color: #09090B !important;
+    font-weight: 700 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #print-scope-sheet tr {
+    page-break-inside: avoid !important;
+  }
+}
